@@ -1,0 +1,683 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_liquid_backdrop"
+    android:orientation="vertical"
+    android:paddingTop="10dp">
+
+    <!-- Floating Liquid Glass Header dengan Logo VX -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:background="@drawable/glass_card_cyan"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="14dp">
+
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/glass_pill_btn"
+            android:contentDescription="VOXXA MAX Logo"
+            android:padding="2dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/voxxa_logo" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="VOXXA MAX"
+                android:textColor="@color/voxxa_cyan"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Engine: Standby  |  Shizuku: Checking..."
+                android:textColor="@color/voxxa_text_muted"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnShizuku"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:background="@drawable/glass_pill_btn"
+            android:backgroundTint="@null"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="Shizuku"
+            android:textColor="@color/voxxa_cyan"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Content Pages -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- TAB 1: DASHBOARD -->
+        <ScrollView
+            android:id="@+id/pageHome"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/glass_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="DEVICE TELEMETRY"
+                        android:textColor="@color/voxxa_cyan"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvTelemetry"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="RAM: --  |  Battery: --  |  Temp: --"
+                        android:textColor="@color/voxxa_text"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btnQuickBoost"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/glass_pill_cyan"
+                        android:backgroundTint="@null"
+                        android:text="QUICK BOOST &amp; PERFORMANCE"
+                        android:textColor="#041212"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/glass_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="LIQUID GLASS OVERLAYS"
+                        android:textColor="@color/voxxa_cyan"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnOverlayPanel"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/glass_pill_btn"
+                        android:backgroundTint="@null"
+                        android:text="Toggle Floating Game Panel"
+                        android:textColor="@color/voxxa_cyan" />
+
+                    <Button
+                        android:id="@+id/btnOverlayMonitor"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/glass_pill_btn"
+                        android:backgroundTint="@null"
+                        android:text="Toggle FPS / RAM / Temp Monitor"
+                        android:textColor="@color/voxxa_cyan" />
+
+                    <Button
+                        android:id="@+id/btnOverlayCrosshair"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/glass_pill_btn"
+                        android:backgroundTint="@null"
+                        android:text="Toggle Crosshair Overlay"
+                        android:textColor="@color/voxxa_cyan" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- TAB 2: VOXXA LABS (SENSI X/Y + TWEAKS) -->
+        <ScrollView
+            android:id="@+id/pageLabs"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="14dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/glass_card_cyan"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="SENSITIVITY X / Y ENGINE"
+                            android:textColor="@color/voxxa_cyan"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/switchSensi"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Sensitivity X"
+                            android:textColor="@color/voxxa_text"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvSensiX"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="1.00x (0 / 35)"
+                            android:textColor="@color/voxxa_cyan"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:id="@+id/sbSensiX"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:max="45"
+                        android:progress="10"
+                        android:progressTint="@color/voxxa_cyan"
+                        android:thumbTint="@color/voxxa_cyan" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Sensitivity Y"
+                            android:textColor="@color/voxxa_text"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvSensiY"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="1.00x (0 / 35)"
+                            android:textColor="@color/voxxa_cyan"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:id="@+id/sbSensiY"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:max="45"
+                        android:progress="10"
+                        android:progressTint="@color/voxxa_cyan"
+                        android:thumbTint="@color/voxxa_cyan" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Jitter Dampening"
+                            android:textColor="@color/voxxa_text"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvDamp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0%"
+                            android:textColor="@color/voxxa_cyan"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:id="@+id/sbDamp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressTint="@color/voxxa_cyan"
+                        android:thumbTint="@color/voxxa_cyan" />
+
+                    <RadioGroup
+                        android:id="@+id/rgArea"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rbAll"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="@color/voxxa_cyan"
+                            android:checked="true"
+                            android:text="ALL"
+                            android:textColor="@color/voxxa_text" />
+
+                        <RadioButton
+                            android:id="@+id/rbLeft"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="@color/voxxa_cyan"
+                            android:text="LEFT"
+                            android:textColor="@color/voxxa_text" />
+
+                        <RadioButton
+                            android:id="@+id/rbRight"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="@color/voxxa_cyan"
+                            android:text="RIGHT"
+                            android:textColor="@color/voxxa_text" />
+                    </RadioGroup>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Adaptive EMA Smoothing"
+                            android:textColor="@color/voxxa_text"
+                            android:textSize="12sp" />
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/switchAdaptive"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Refresh Rate, DPI & Animation Tweaks -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/glass_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="DISPLAY &amp; SYSTEM TWEAKS (SHIZUKU)"
+                        android:textColor="@color/voxxa_cyan"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnHzDefault"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/glass_pill_btn"
+                            android:backgroundTint="@null"
+                            android:text="Auto"
+                            android:textColor="@color/voxxa_text"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/btnHz90"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/glass_pill_btn"
+                            android:backgroundTint="@null"
+                            android:text="90Hz"
+                            android:textColor="@color/voxxa_cyan"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/btnHz120"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/glass_pill_btn"
+                            android:backgroundTint="@null"
+                            android:text="120Hz"
+                            android:textColor="@color/voxxa_cyan"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/etDpi"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/glass_input"
+                            android:hint="DPI (misal 360)"
+                            android:inputType="number"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:textColor="@color/voxxa_text"
+                            android:textColorHint="@color/voxxa_text_muted"
+                            android:textSize="13sp" />
+
+                        <Button
+                            android:id="@+id/btnApplyDpi"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/glass_pill_cyan"
+                            android:backgroundTint="@null"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:text="Set DPI"
+                            android:textColor="#041212"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <Button
+                            android:id="@+id/btnResetDpi"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/glass_pill_btn"
+                            android:backgroundTint="@null"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:text="Reset"
+                            android:textColor="@color/voxxa_text"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnAnimFast"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/glass_pill_btn"
+                            android:backgroundTint="@null"
+                            android:text="Anim 0.5x"
+                            android:textColor="@color/voxxa_cyan"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/btnAnimNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/glass_pill_btn"
+                            android:backgroundTint="@null"
+                            android:text="Anim 1.0x"
+                            android:textColor="@color/voxxa_text"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- TAB 3: GAME SPACE -->
+        <LinearLayout
+            android:id="@+id/pageGames"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="14dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/glass_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="GAME SPACE (TAP TO BOOST &amp; LAUNCH)"
+                    android:textColor="@color/voxxa_cyan"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <ListView
+                    android:id="@+id/lvGames"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_weight="1"
+                    android:divider="#1A00F0C8"
+                    android:dividerHeight="1dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- TAB 4: MUSIC -->
+        <LinearLayout
+            android:id="@+id/pageMusic"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="14dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/glass_card_cyan"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/tvNowPlaying"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="VOXXA Music — Tap lagu di bawah"
+                    android:textColor="@color/voxxa_cyan"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnMusicPrev"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/glass_pill_btn"
+                        android:backgroundTint="@null"
+                        android:text="Prev"
+                        android:textColor="@color/voxxa_text"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnMusicPlay"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/glass_pill_cyan"
+                        android:backgroundTint="@null"
+                        android:text="Play/Pause"
+                        android:textColor="#041212"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnMusicNext"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/glass_pill_btn"
+                        android:backgroundTint="@null"
+                        android:text="Next"
+                        android:textColor="@color/voxxa_text"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="12dp"
+                android:layout_weight="1"
+                android:background="@drawable/glass_card"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <ListView
+                    android:id="@+id/lvMusic"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:divider="#1A00F0C8"
+                    android:dividerHeight="1dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Floating Liquid Glass Bottom Navigation -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/glass_nav_bar"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp">
+
+        <Button
+            android:id="@+id/navHome"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:text="Home"
+            android:textColor="@color/voxxa_cyan"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/navLabs"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:text="Labs"
+            android:textColor="@color/voxxa_text_muted"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/navGames"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:text="Games"
+            android:textColor="@color/voxxa_text_muted"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/navMusic"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:text="Music"
+            android:textColor="@color/voxxa_text_muted"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

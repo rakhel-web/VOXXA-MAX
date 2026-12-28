@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.VoxxaMax" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/voxxa_bg</item>
+        <item name="android:statusBarColor">@color/voxxa_bg</item>
+        <item name="android:navigationBarColor">@color/voxxa_bg</item>
+        <item name="colorAccent">@color/voxxa_cyan</item>
+    </style>
+</resources>

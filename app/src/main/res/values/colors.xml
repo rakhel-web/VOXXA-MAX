@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="voxxa_bg">#0A0F14</color>
+    <color name="voxxa_card">#111921</color>
+    <color name="voxxa_card_alt">#15202B</color>
+    <color name="voxxa_cyan">#00F0C8</color>
+    <color name="voxxa_cyan_dim">#00A88E</color>
+    <color name="voxxa_text">#E6F7F4</color>
+    <color name="voxxa_text_muted">#7FA3A0</color>
+</resources>
